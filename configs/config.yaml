@@ -1,0 +1,39 @@
+project:
+  name: tb_rootcause_public_v3
+  seed: 42
+
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  reports_dir: reports
+
+data_sources:
+  curatedTBData: false
+  GEO: true
+  governed_exports: false
+
+geo:
+  gse_ids:
+    - "GSE19491"
+
+analysis:
+  group_label_fields:
+    - "disease_state"
+    - "disease"
+    - "status"
+    - "phenotype"
+    - "group"
+    - "disease.status"
+    - "characteristics_ch1"
+  active_tb_labels: ["active tb","atb","tb","active","pulmonary tuberculosis","ptb"]
+  latent_tb_labels: ["ltbi","latent","latent tb"]
+  control_labels: ["control","healthy","hc","uninfected"]
+
+preprocess:
+  batch_candidates: ["batch","plate","array","slide","run","center","site","source_name_ch1","platform_id","geo_accession"]
+
+modeling:
+  mixedlm:
+    time_fields: ["time", "timepoint", "weeks", "days", "month", "visit"]
+    subject_fields: ["subject", "patient", "individual", "participant", "id", "subject_id"]
